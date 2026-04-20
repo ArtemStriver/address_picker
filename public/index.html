@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор адреса доставки</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+            <h1 class="title">Укажите адрес доставки</h1>
+
+            <div class="search-wrapper" id="searchWrapper">
+                <div class="input-wrap">
+                    <input
+                        type="text"
+                        id="addressInput"
+                        class="input"
+                        placeholder="Начните вводить город или улицу..."
+                        autocomplete="off"
+                        aria-label="Адрес доставки"
+                        aria-autocomplete="list"
+                        aria-haspopup="listbox"
+                    >
+                    <span class="spinner hidden" id="spinner" aria-hidden="true"></span>
+                </div>
+                <ul class="dropdown hidden" id="dropdown" role="listbox" aria-label="Варианты адресов"></ul>
+            </div>
+
+            <button class="btn" id="selectBtn" disabled>Выбрать</button>
+
+            <div class="selected-wrap hidden" id="selectedWrap">
+                <span class="selected-label">Адрес доставки:</span>
+                <span class="selected-address" id="selectedAddress"></span>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

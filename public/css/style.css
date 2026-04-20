@@ -1,0 +1,205 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.page {
+    width: 100%;
+    max-width: 560px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px 36px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+}
+
+/* Обёртка для позиционирования дропдауна */
+.search-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input {
+    width: 100%;
+    height: 48px;
+    padding: 0 44px 0 16px;
+    font-size: 15px;
+    color: #1a1a1a;
+    background: #f7f8fa;
+    border: 2px solid #e8eaed;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.input:focus {
+    border-color: #ff6b35;
+    background: #fff;
+}
+
+.input::placeholder {
+    color: #9ea3ad;
+}
+
+/* Спиннер внутри поля */
+.spinner {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border: 2px solid #e8eaed;
+    border-top-color: #ff6b35;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+
+/* Дропдаун */
+.dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #e8eaed;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    z-index: 100;
+    overflow: hidden;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.dropdown-item {
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #1a1a1a;
+    cursor: pointer;
+    line-height: 1.4;
+    border-bottom: 1px solid #f0f2f5;
+    transition: background 0.1s;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover,
+.dropdown-item.active {
+    background: #fff5f1;
+}
+
+/* Подсветка совпадающей части */
+.dropdown-item mark {
+    background: none;
+    color: #ff6b35;
+    font-weight: 600;
+}
+
+.dropdown-item .item-street {
+    display: block;
+    font-weight: 500;
+}
+
+.dropdown-item .item-region {
+    display: block;
+    font-size: 12px;
+    color: #9ea3ad;
+    margin-top: 2px;
+}
+
+/* Сообщения внутри дропдауна */
+.dropdown-message {
+    padding: 16px;
+    font-size: 14px;
+    color: #9ea3ad;
+    text-align: center;
+}
+
+.dropdown-message.error {
+    color: #e53935;
+}
+
+/* Кнопка */
+.btn {
+    width: 100%;
+    height: 48px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: #ff6b35;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+    background: #e55a24;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Выбранный адрес */
+.selected-wrap {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: #f0faf0;
+    border: 1px solid #c3e6c3;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.selected-label {
+    display: block;
+    font-size: 12px;
+    color: #5a9e5a;
+    font-weight: 600;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.selected-address {
+    display: block;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none !important;
+}
