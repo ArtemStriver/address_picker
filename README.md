@@ -24,14 +24,12 @@ docker compose up --build
 ```bash
 cp .env.example .env
 # заполнить .env своими значениями подключения к БД
+
+bash setup.sh   # создаёт схему и восстанавливает дамп
+
 export $(grep -v '^#' .env | xargs)
 php -S localhost:8000 -t public/ public/router.php
 ```
-
-Применить схему и загрузить дамп в DBeaver:
-- `sql/schema.sql` — создаёт таблицу и индексы
-- `sql/search_fn.sql` — функция поиска
-- `dumps/addresses.dump` — тестовые данные (Пермский край, ~480к адресов)
 
 Открыть: http://localhost:8000
 
